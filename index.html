@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: วัฏจักรการพัฒนาระบบ (SDLC)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Brilliant Blues -->
+    <!-- Application Structure Plan: The infographic utilizes a single-column, scrollable narrative structure. Each step of the SDLC is presented as a distinct "card" in a vertical sequence. This design was chosen for its clarity and intuitive user flow, perfectly matching the linear nature of the source flowchart. It allows users to digest information step-by-step. Each card contains a title, a brief description, and a relevant data visualization to add depth and context, transforming a simple process diagram into a data-rich story. -->
+    <!-- Visualization & Content Choices: Report Info: Each SDLC Step -> Goal: Inform/Compare/Change -> Viz/Presentation Method: A specific Chart.js chart (e.g., Donut, Bar, Line) is chosen for each step to visualize a key concept associated with that phase (e.g., Requirement sources, Bug severity). Interaction: Static charts with tooltips. Justification: This method enriches the simple flowchart with quantitative insights, making the process more tangible and understandable. The chosen chart type for each step is the most effective for the representative data presented. Library/Method: HTML/Tailwind for layout, Chart.js/Canvas for all visualizations. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f0f8ff;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flow-line-container {
+            display: flex;
+            justify-content: center;
+            height: 80px;
+        }
+        .flow-line {
+            width: 4px;
+            background-color: #59D5E0;
+            opacity: 0.6;
+        }
+        .flow-arrow {
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-top: 16px solid #59D5E0;
+            align-self: flex-end;
+        }
+    </style>
+</head>
+<body class="text-gray-700">
+
+    <div class="container mx-auto px-4 py-8 md:py-12">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#004AAD] mb-4">Infographic: วัฏจักรการพัฒนาระบบ</h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">การเดินทางของซอฟต์แวร์ตั้งแต่แนวคิดเริ่มต้นจนถึงการบำรุงรักษาผ่านข้อมูลและภาพ</p>
+        </header>
+
+        <div id="infographic-content" class="space-y-4">
+        </div>
+
+    </div>
+
+    <script>
+        const sdlcData = [
+            { id: 'start', step: 'A', title: 'เริ่มต้น (Start)', description: 'ทุกโครงการซอฟต์แวร์เริ่มต้นจากแนวคิดที่เกิดจากความต้องการทางธุรกิจ, การแก้ปัญหาภายในองค์กร, หรือการตอบสนองต่อความคิดเห็นของลูกค้า ซึ่งเป็นตัวกำหนดทิศทางและเป้าหมายของโครงการ', chartId: 'chartStart', chartConfig: { type: 'doughnut', data: { labels: ['โอกาสทางธุรกิจ', 'ปัญหาภายใน', 'ความต้องการลูกค้า'], datasets: [{ data: [60, 25, 15], backgroundColor: ['#004AAD', '#59D5E0', '#F5DD61'], borderWidth: 0 }] }, options: { plugins: { title: { display: true, text: 'สัดส่วนที่มาของการริเริ่มโครงการ' } } } } },
+            { id: 'analysis', step: 'B', title: 'วิเคราะห์ความต้องการระบบ (Requirement Analysis)', description: 'การรวบรวมและทำความเข้าใจความต้องการจากผู้มีส่วนได้ส่วนเสียทั้งหมดเป็นหัวใจสำคัญ เพื่อให้แน่ใจว่าสิ่งที่กำลังจะสร้างนั้นตอบโจทย์ผู้ใช้งานและธุรกิจอย่างแท้จริง', chartId: 'chartAnalysis', chartConfig: { type: 'bar', data: { labels: ['ผู้ใช้งาน τελικό', 'ฝ่ายบริหาร', 'ฝ่ายการตลาด', 'ทีมเทคนิค'], datasets: [{ label: 'จำนวนข้อกำหนด', data: [80, 45, 60, 35], backgroundColor: '#59D5E0' }] }, options: { indexAxis: 'y', plugins: { title: { display: true, text: 'จำนวนข้อกำหนดจากกลุ่มต่างๆ' } } } } },
+            { id: 'design', step: 'C', title: 'ออกแบบระบบ (System Design)', description: 'ขั้นตอนการแปลงความต้องการให้กลายเป็นแผนผังโครงสร้างของระบบที่จับต้องได้ ตั้งแต่สถาปัตยกรรม, ฐานข้อมูล, ไปจนถึงประสบการณ์ของผู้ใช้งาน (UI/UX)', chartId: 'chartDesign', chartConfig: { type: 'pie', data: { labels: ['ออกแบบ UI/UX', 'ออกแบบฐานข้อมูล', 'ออกแบบสถาปัตยกรรม'], datasets: [{ data: [45, 30, 25], backgroundColor: ['#004AAD', '#59D5E0', '#F5DD61'] }] }, options: { plugins: { title: { display: true, text: 'การจัดสรรเวลาในขั้นตอนการออกแบบ' } } } } },
+            { id: 'development', step: 'D', title: 'พัฒนาระบบต้นแบบ (Prototype Development)', description: 'ทีมพัฒนาเริ่มลงมือเขียนโค้ดเพื่อสร้างซอฟต์แวร์ให้เป็นรูปเป็นร่างตามการออกแบบ โดยมักจะแบ่งการทำงานเป็นส่วนย่อยๆ เพื่อให้ง่ายต่อการจัดการและติดตามความคืบหน้า', chartId: 'chartDev', chartConfig: { type: 'line', data: { labels: ['สัปดาห์ที่ 1', 'สัปดาห์ที่ 2', 'สัปดาห์ที่ 3', 'สัปดาห์ที่ 4'], datasets: [{ label: 'ฟีเจอร์ที่เสร็จสิ้น', data: [5, 12, 19, 25], borderColor: '#004AAD', backgroundColor: 'rgba(0, 74, 173, 0.1)', fill: true, tension: 0.3 }] }, options: { plugins: { title: { display: true, text: 'ความคืบหน้าในการพัฒนาฟีเจอร์' } } } } },
+            { id: 'testing', step: 'E', title: 'ทดสอบระบบ (System Testing)', description: 'การตรวจสอบคุณภาพซอฟต์แวร์เพื่อค้นหาและแก้ไขข้อผิดพลาด (Bugs) ทำให้มั่นใจได้ว่าระบบทำงานได้ถูกต้อง, มีเสถียรภาพ และตรงตามความต้องการที่วิเคราะห์มา', chartId: 'chartTest', chartConfig: { type: 'bar', data: { labels: ['ส่วนหน้าบ้าน', 'ส่วนหลังบ้าน', 'การเชื่อมต่อ'], datasets: [ { label: 'ข้อผิดพลาดรุนแรง', data: [5, 8, 3], backgroundColor: '#F4538A' }, { label: 'ข้อผิดพลาดทั่วไป', data: [25, 32, 15], backgroundColor: '#F5DD61' } ] }, options: { scales: { x: { stacked: true }, y: { stacked: true } }, plugins: { title: { display: true, text: 'จำนวนข้อผิดพลาดที่พบในแต่ละส่วน' } } } } },
+            { id: 'vulnerability', step: 'F', title: ['ประเมินช่องโหว่และ', 'ความปลอดภัย'], description: 'การประเมินความปลอดภัยเป็นสิ่งจำเป็นเพื่อป้องกันการโจมตีทางไซเบอร์และปกป้องข้อมูลที่สำคัญของลูกค้าและองค์กร โดยจะมีการค้นหาและจัดลำดับความเสี่ยงของช่องโหว่', chartId: 'chartVuln', chartConfig: { type: 'doughnut', data: { labels: ['ความเสี่ยงสูง', 'ความเสี่ยงปานกลาง', 'ความเสี่ยงต่ำ'], datasets: [{ data: [12, 35, 53], backgroundColor: ['#F4538A', '#F5DD61', '#59D5E0'] }] }, options: { plugins: { title: { display: true, text: 'การจำแนกช่องโหว่ตามระดับความเสี่ยง' } } } } },
+            { id: 'improvement', step: 'G', title: ['ปรับปรุงระบบตาม', 'ผลการทดสอบ'], description: 'ทีมพัฒนานำผลลัพธ์จากการทดสอบและประเมินความปลอดภัยมาแก้ไขปรับปรุงระบบให้สมบูรณ์ยิ่งขึ้น ซึ่งเป็นกระบวนการทำซ้ำเพื่อยกระดับคุณภาพของซอฟต์แวร์', chartId: 'chartImprove', chartConfig: { type: 'line', data: { labels: ['รอบที่ 1', 'รอบที่ 2', 'รอบที่ 3', 'รอบที่ 4'], datasets: [{ label: 'จำนวนข้อผิดพลาดคงเหลือ', data: [120, 55, 15, 4], borderColor: '#004AAD', fill: false, tension: 0.3 }] }, options: { plugins: { title: { display: true, text: 'แนวโน้มการลดลงของข้อผิดพลาด (Bug Burndown)' } } } } },
+            { id: 'implementation', step: 'H', title: 'ติดตั้งระบบใช้งานจริง (Implementation)', description: 'การนำซอฟต์แวร์ที่พร้อมใช้งานไปติดตั้งบนสภาพแวดล้อมจริง (Production) เพื่อให้ผู้ใช้งานได้เริ่มใช้งาน ซึ่งต้องมีการวางแผนการติดตั้งอย่างรอบคอบเพื่อลดผลกระทบ', chartId: 'chartImpl', chartConfig: { type: 'pie', data: { labels: ['ติดตั้งแบบ Big Bang', 'ทยอยติดตั้ง (Phased)', 'ใช้ระบบคู่ขนาน (Parallel)'], datasets: [{ data: [20, 55, 25], backgroundColor: ['#F4538A', '#004AAD', '#59D5E0'] }] }, options: { plugins: { title: { display: true, text: 'กลยุทธ์การติดตั้งระบบที่นิยมใช้' } } } } },
+            { id: 'training', step: 'I', title: ['ฝึกอบรมและให้ความรู้', 'ผู้ใช้งาน'], description: 'เพื่อให้แน่ใจว่าผู้ใช้งานสามารถใช้ระบบใหม่ได้อย่างเต็มประสิทธิภาพ การฝึกอบรมและการจัดทำคู่มือจึงเป็นสิ่งสำคัญที่จะช่วยลดระยะเวลาในการเรียนรู้และเพิ่มการยอมรับในระบบ', chartId: 'chartTrain', chartConfig: { type: 'bar', data: { labels: ['ระดับเริ่มต้น', 'ระดับกลาง', 'ระดับเชี่ยวชาญ'], datasets: [{ label: 'จำนวนผู้ใช้งาน', data: [25, 60, 15], backgroundColor: '#59D5E0' }] }, options: { plugins: { title: { display: true, text: 'ระดับความเชี่ยวชาญของผู้ใช้หลังการอบรม' } } } } },
+            { id: 'evaluation', step: 'J', title: ['ประเมินผลและ', 'รับข้อเสนอแนะ'], description: 'หลังจากใช้งานไประยะหนึ่ง การรวบรวมความคิดเห็นจากผู้ใช้งานเป็นข้อมูลสำคัญในการวัดความสำเร็จของโครงการและเป็นแนวทางในการพัฒนาระบบในอนาคต', chartId: 'chartEval', chartConfig: { type: 'radar', data: { labels: ['ความเร็ว', 'ความง่าย', 'ฟังก์ชัน', 'ความเสถียร', 'ความปลอดภัย'], datasets: [{ label: 'คะแนนความพึงพอใจ', data: [4.5, 4.8, 4.2, 4.9, 4.7], backgroundColor: 'rgba(89, 213, 224, 0.2)', borderColor: '#59D5E0', pointBackgroundColor: '#59D5E0' }] }, options: { scales: { r: { beginAtZero: true, max: 5 } }, plugins: { title: { display: true, text: 'ผลการประเมินความพึงพอใจจากผู้ใช้งาน' } } } } },
+            { id: 'maintenance', step: 'K', title: ['ปรับปรุงและบำรุง', 'รักษาระบบ'], description: 'การดูแลรักษาระบบให้ทำงานได้อย่างต่อเนื่อง แก้ไขปัญหาที่เกิดขึ้น รวมถึงการปรับปรุงเล็กๆ น้อยๆ เพื่อให้ระบบทันสมัยและตอบสนองความต้องการที่เปลี่ยนแปลงไป', chartId: 'chartMaint', chartConfig: { type: 'bar', data: { labels: ['ไตรมาส 1', 'ไตรมาส 2', 'ไตรมาส 3', 'ไตรมาส 4'], datasets: [ { label: 'แก้ไขข้อผิดพลาด', data: [20, 15, 25, 18], backgroundColor: '#004AAD' }, { label: 'ปรับปรุงประสิทธิภาพ', data: [10, 18, 12, 22], backgroundColor: '#59D5E0' }, { label: 'เพิ่มฟีเจอร์เล็กน้อย', data: [5, 8, 6, 10], backgroundColor: '#F5DD61' } ] }, options: { scales: { x: { stacked: true }, y: { stacked: true } }, plugins: { title: { display: true, text: 'ประเภทของงานบำรุงรักษาในแต่ละไตรมาส' } } } } },
+            { id: 'end', step: 'L', title: 'สิ้นสุด (End)', description: 'เมื่อซอฟต์แวร์หมดอายุการใช้งาน, ถูกแทนที่ด้วยระบบที่ดีกว่า, หรือไม่สอดคล้องกับทิศทางของธุรกิจอีกต่อไป วัฏจักรของมันก็จะสิ้นสุดลง แต่ความรู้ที่ได้จะยังคงอยู่', chartId: 'chartEnd', chartConfig: { type: 'pie', data: { labels: ['ถูกแทนที่ด้วยระบบใหม่', 'เทคโนโลยีล้าสมัย', 'ธุรกิจเปลี่ยนแปลง'], datasets: [{ data: [65, 25, 10], backgroundColor: ['#004AAD', '#59D5E0', '#757575'] }] }, options: { plugins: { title: { display: true, text: 'สาเหตุของการสิ้นสุดการใช้งานระบบ' } } } } }
+        ];
+
+        function wrapLabel(label) {
+            if (typeof label !== 'string' || label.length <= 16) {
+                return label;
+            }
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + ' ' + word).trim().length > 16 && currentLine.length > 0) {
+                    lines.push(currentLine);
+                    currentLine = word;
+                } else {
+                    currentLine = (currentLine + ' ' + word).trim();
+                }
+            }
+            if (currentLine.length > 0) {
+                lines.push(currentLine);
+            }
+            return lines;
+        }
+
+        const infographicContent = document.getElementById('infographic-content');
+        
+        sdlcData.forEach((item, index) => {
+            const titleHtml = Array.isArray(item.title) ? item.title.join('<br>') : item.title;
+        
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-xl shadow-lg overflow-hidden p-6 md:p-8';
+            card.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="${index % 2 === 0 ? 'md:order-1' : 'md:order-2'}">
+                        <h2 class="text-3xl font-bold text-[#004AAD] mb-3">${titleHtml}</h2>
+                        <p class="text-base text-gray-600 leading-relaxed">${item.description}</p>
+                    </div>
+                    <div class="${index % 2 === 0 ? 'md:order-2' : 'md:order-1'}">
+                        <div class="chart-container">
+                            <canvas id="${item.chartId}"></canvas>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            infographicContent.appendChild(card);
+            
+            if (index < sdlcData.length - 1) {
+                const connector = document.createElement('div');
+                connector.className = 'flow-line-container';
+                connector.innerHTML = `
+                    <div class="flex flex-col items-center">
+                        <div class="flow-line flex-grow"></div>
+                        <div class="flow-arrow mt-[-1px]"></div>
+                    </div>
+                `;
+                infographicContent.appendChild(connector);
+            }
+        });
+        
+        window.onload = () => {
+            sdlcData.forEach(item => {
+                const ctx = document.getElementById(item.chartId).getContext('2d');
+                const config = item.chartConfig;
+
+                if (config.data.labels) {
+                    config.data.labels = config.data.labels.map(wrapLabel);
+                }
+
+                config.options = {
+                    ...config.options,
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        ...config.options.plugins,
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    return Array.isArray(label) ? label.join(' ') : label;
+                                }
+                            }
+                        },
+                        legend: {
+                            labels: {
+                                font: {
+                                    family: "'Sarabun', sans-serif"
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                         ...config.options.scales,
+                    }
+                };
+                new Chart(ctx, config);
+            });
+        };
+    </script>
+
+</body>
+</html>
